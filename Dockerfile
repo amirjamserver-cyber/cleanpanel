@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/* \
 # Fixed panel basepath so the URL is known
 RUN mkdir -p /etc/cleanpanel && printf '{"basepath":"panel"}' > /etc/cleanpanel/settings.json
 
-COPY proxy.py /tmp/proxy.py
-COPY start.sh /tmp/start.sh
-RUN chmod +x /tmp/start.sh
+COPY proxy.py /opt/proxy.py
+COPY start.sh /opt/start.sh
+RUN chmod +x /opt/start.sh
 
-CMD ["sh", "/tmp/start.sh"]
+CMD ["sh", "/opt/start.sh"]
