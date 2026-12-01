@@ -13,6 +13,8 @@ RUN mkdir -p /etc/cleanpanel && printf '{"basepath":"panel"}' > /etc/cleanpanel/
 
 COPY proxy.py /opt/proxy.py
 COPY start.sh /opt/start.sh
-RUN chmod +x /opt/start.sh
+COPY patch_app.py /opt/patch_app.py
+RUN chmod +x /opt/start.sh \
+    && python3 /opt/patch_app.py
 
 CMD ["sh", "/opt/start.sh"]
