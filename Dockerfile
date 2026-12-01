@@ -15,4 +15,4 @@ COPY proxy.py /tmp/proxy.py
 COPY start.sh /tmp/start.sh
 RUN chmod +x /tmp/start.sh
 
-CMD ["/tmp/start.sh"]
+CMD ["sh", "/tmp/start.sh"]
