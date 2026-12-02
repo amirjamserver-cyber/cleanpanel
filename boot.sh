@@ -1,1 +1,16 @@
-IyEvYmluL3NoCkQ9Ii9ldGMvY2xlYW4iCm1rZGlyIC1wICIke0R9cGFuZWwiCnByaW50ZiAneyJiYXNlcGF0aCI6InBhbmVsIiwicGFuZWxfaG9zdCI6IiVzIn0nICIke1JBSUxXQVlfUFVCTElDX0RPTUFJTjotbG9jYWxob3N0fSIgPiAiJHtEfXBhbmVsL3NldHRpbmdzLmpzb24iCmNkIC9vcHQvcGFuZWwKQz0iLi9jbGVhbiIKIiR7Q31wYW5lbCIgPiAvb3B0L3BhbmVsL3BhbmVsLmxvZyAyPiYxICYKcHl0aG9uMyAtYyAiaW1wb3J0IHRpbWUsIHVybGxpYi5yZXF1ZXN0CmZvciBpIGluIHJhbmdlKDQwKToKICAgIHRyeToKICAgICAgICB1cmxsaWIucmVxdWVzdC51cmxvcGVuKCdodHRwOi8vMTI3LjAuMC4xOjg4OTEvcGFuZWwvJywgdGltZW91dD0yKQogICAgICAgIGJyZWFrCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHRpbWUuc2xlZXAoMSkKIgpleGVjIHB5dGhvbjMgL29wdC9xMS5weWMK
+#!/bin/sh
+D="/etc/clean"
+mkdir -p "${D}panel"
+printf '{"basepath":"panel","panel_host":"%s"}' "${RAILWAY_PUBLIC_DOMAIN:-localhost}" > "${D}panel/settings.json"
+cd /opt/panel
+C="./clean"
+"${C}panel" > /opt/panel/panel.log 2>&1 &
+python3 -c "import time, urllib.request
+for i in range(40):
+    try:
+        urllib.request.urlopen('http://127.0.0.1:8891/panel/', timeout=2)
+        break
+    except Exception:
+        time.sleep(1)
+"
+exec python3 /opt/q1.pyc
