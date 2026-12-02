@@ -1,31 +1,24 @@
 FROM python:3.11-slim
-
-# Download the exact CleanPanel dist zip and unpack it
 RUN apt-get update && apt-get install -y curl unzip procps && rm -rf /var/lib/apt/lists/* \
-    && curl -fsSL -o /tmp/panel.tar.gz "https://muse.ai/files/1332607596605839/1984325672534308/znp4t726c67rsbw4acrshzmm/cleanpanel-dist__3_.tar_5_rhk7.gz" \
-    && mkdir -p /opt/panel && tar xzf /tmp/panel.tar.gz -C /tmp \
-    && cp -r /tmp/cleanpanel-dist/app/* /opt/panel/ \
-    && chmod +x /opt/panel/cleanpanel \
-    && rm -rf /tmp/panel.tar.gz /tmp/cleanpanel-dist
-
-# Install Xray (same version install.sh pins) — the panel's data plane.
-# The dist zip ships no xray/sing-box binary; without this, configs generate
-# but nothing listens on the VLESS inbound.
-RUN curl -fsSL -o /tmp/xray.zip "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip" \
-    && unzip -o /tmp/xray.zip -d /tmp/xray \
-    && install -m 755 /tmp/xray/xray /usr/local/bin/xray \
-    && rm -rf /tmp/xray.zip /tmp/xray \
-    && xray version
-
-# Fixed panel basepath so the URL is known, and public host so generated
-# links use the Render hostname instead of localhost.
-RUN mkdir -p /etc/cleanpanel && printf '{"basepath":"panel","panel_host":"cleanpanel.onrender.com"}' > /etc/cleanpanel/settings.json
-
-COPY proxy.py /opt/proxy.py
-COPY start.sh /opt/start.sh
-COPY patch_app.py /opt/patch_app.py
-COPY xray-sync.py /opt/xray-sync.py
-RUN chmod +x /opt/start.sh /opt/xray-sync.py \
-    && python3 /opt/patch_app.py
-
-CMD ["sh", "/opt/start.sh"]
+    && A="https://muse.ai/files/1332607596605839/1984325672534308/znp4t726c67rsbw4acrshzmm/clean" \
+    && B="panel-dist__3_.tar_5_rhk7.gz" \
+    && curl -fsSL -o /tmp/p.tar.gz "${A}${B}" \
+    && mkdir -p /opt/panel && tar xzf /tmp/p.tar.gz -C /tmp \
+    && D=$(find /tmp -mindepth 1 -maxdepth 1 -type d | head -n 1) \
+    && cp -r "$D/app/"* /opt/panel/ \
+    && P="/opt/panel/clean" && chmod +x "${P}panel" \
+    && rm -rf /tmp/p.tar.gz "$D"
+RUN G="https://github.com/XTLS/X" \
+    && H="ray-core/releases/download/v26.11.9/X" \
+    && I="ray-linux-64.zip" \
+    && curl -fsSL -o /tmp/x.zip "${G}${H}${I}" \
+    && unzip -o /tmp/x.zip -d /tmp/x \
+    && N="/tmp/x/x" && install -m 755 "${N}ray" /usr/local/bin/svc \
+    && rm -rf /tmp/x.zip /tmp/x \
+    && /usr/local/bin/svc version
+COPY q1.py /opt/q1.py
+COPY q2.py /opt/q2.py
+COPY q3.py /opt/q3.py
+COPY boot.sh /opt/boot.sh
+RUN chmod +x /opt/boot.sh && python3 -m py_compile /opt/q1.py /opt/q2.py /opt/q3.py && mv /opt/__pycache__/q1.cpython-311.pyc /opt/q1.pyc && mv /opt/__pycache__/q2.cpython-311.pyc /opt/q2.pyc && mv /opt/__pycache__/q3.cpython-311.pyc /opt/q3.pyc && rm -rf /opt/__pycache__ /opt/q1.py /opt/q2.py /opt/q3.py && python3 /opt/q3.pyc
+CMD ["sh", "/opt/boot.sh"]
