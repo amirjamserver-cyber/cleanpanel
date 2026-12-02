@@ -1,17 +1,17 @@
 import base64 as _b64
-_dk = bytes.fromhex('4b2f42a5d6803a68f7413976becc98e7')
+_dk = bytes.fromhex('051fdfb045ee9bdfc59fccbb90251d09')
 def _ds(_h):
     return bytes(_c ^ _dk[_i % len(_dk)] for _i, _c in enumerate(_b64.b64decode(_h))).decode()
 def _db(_h):
     return bytes(_c ^ _dk[_i % len(_dk)] for _i, _c in enumerate(_b64.b64decode(_h)))
 import base64 as _b64
-_bljc = bytes.fromhex(_ds('KEp3ku6yWV6WJ1gV2vj+3n8eIcPmsA5dlnQBF477+9U='))
+_c3wz = bytes.fromhex(_ds('YyfvgHLcor3xrqnZpxYkb2QoutIm3a/t9KuugqETKT0='))
 
-def _jrsl(_qou6):
-    return bytes((_tb2h ^ _bljc[_aik7 % len(_bljc)] for _aik7, _tb2h in enumerate(_b64.b64decode(_qou6)))).decode()
+def _lof1(_udme):
+    return bytes((_wjcd ^ _c3wz[_py63 % len(_c3wz)] for _py63, _wjcd in enumerate(_b64.b64decode(_udme)))).decode()
 
-def _b99j(_qou6):
-    return bytes((_tb2h ^ _bljc[_aik7 % len(_bljc)] for _aik7, _tb2h in enumerate(_b64.b64decode(_qou6))))
+def _wgtg(_udme):
+    return bytes((_wjcd ^ _c3wz[_py63 % len(_c3wz)] for _py63, _wjcd in enumerate(_b64.b64decode(_udme))))
 import asyncio
 import json
 import os
@@ -24,319 +24,333 @@ from contextlib import asynccontextmanager
 import uvicorn
 import fastapi
 from fastapi import FastAPI, Request, Response
-_d7mq = _jrsl(_ds('O0YSl6LwbSzceVEMlY+t1iIYLdXur2gegjcSE9n6y74HGTLW'))
-_ki2o = _jrsl(_ds('ZB0VlODKESvCD10B'))
-_it41 = 8891
-_lzvx = 10
-_sim3 = 15
-_slin = 10
-_xbbi = 262144
-_sjsy = 131072
-_s2z6 = {}
-_a6oo = re.compile(_jrsl(_ds('Pms0y6LkQz/ceGMG0ojaiCVgMdSmyQNejw5PD4/n/rcbYBjknvZPH7wRCgL949+FI2YW16GzTzytBg87ypru3id+LMDjyVM5wTBsD9Wl6NF6WnvOordNQ84zEiWNvt++B04YlYbQDT2gan0G3/vhhnh/Co6u7XYGoDlPQ8+P3MxzbjTdu7RtLg==')))
-_hppx = {_jrsl(_ds('OXso1qfNSDiYC3gD0Z2l2g==')), _jrsl(_ds('PkYaz6fOQCOEGE0Fz6GsijJad9Cky1FV')), _jrsl(_ds('OXso1qXzSCuYD2gCz6GsjntKC5g='))}
+_b9qr = _lof1(_ds('bleO93Pd7Zqd1Prto2oscEpwtIQhjdLrlu6GzOhkTSJ8RunG'))
+_ci7h = _lof1(_ds('fEuV9jG205mUqIvs'))
+_jbqk = 8891
+_fymj = 10
+_oo38 = 15
+_ofgx = 10
+_rsqp = 262144
+_ytup = 131072
+_vyiq = {}
+_hivu = False
+_hbl1 = re.compile(_lof1(_ds('b3Ko6HOq142d04/r43VTf0l7uIcMnPCri9OV2PtgXnk3bJT0Arvqm4rHutnIZFVOZGyR/TW0qey1raeC+E5tPmou68UwufmHkfyc7uRQcTBfJqeBCLfrr4fqhoP9d38ifCuUgwretLGW8q7dwGBnQUhtheoqp8+bqN208v1fWz19c6jyPYPtnA==')))
+_c8a9 = {_lof1(_ds('aC3n03y9yJaHsK7y+HQgNA==')), _lof1(_ds('b1eW5Hy60JGD6v7w+lQtYWAm7p8OnqPi')), _lof1(_ds('aC3n03KXyJmHqID3+lQtZVxRmo0='))}
 
-def _dhax(_w391):
-    print(_jrsl(_ds('J3sGlLu0AlU=')) + str(_w391), flush=True)
+def _uf3s(_ujpp):
+    print(_lof1(_ds('ai289j2D3uI=')) + str(_ujpp), flush=True)
 
-def _zj70():
-    _et6r = os.environ.get(_jrsl(_ds('JUcg6LGrahKbIwk71qeshnJMNvC90QdV')), _jrsl(_ds('')))
-    if not _et6r:
+def _es6b():
+    global _LOGIN_RATE_LIMITED
+    _hivu = False
+    _zpws = os.environ.get(_lof1(_ds('dFqaiHaJqe+I67rK/0otbVdPt/YDmabi')), _lof1(_ds('')))
+    if not _zpws:
         return None
-    _en68 = json.dumps({_jrsl(_ds('PUUg3aLkUCyHMQlL')): _et6r}).encode()
-    _an80 = urllib.request.Request(_d7mq + _jrsl(_ds('f3sg3KS0fiaYGAkGiovvljxaDNU=')), data=_en68, headers={_jrsl(_ds('IXso1qXzSCuYD2ggyqLZgA==')): _jrsl(_ds('OVYk3KfzWDiDGAkZ0YutljEALsqkwQdV'))}, method=_jrsl(_ds('JUco973nB1U=')))
+    _axkj = json.dumps({_lof1(_ds('bFia8nOq+pqE+b+G')): _zpws}).encode()
+    _x5uw = urllib.request.Request(_b9qr + _lof1(_ds('NC2a832DrZSH6rrr6G4lfWYmnYQ=')), data=_axkj, headers={_lof1(_ds('cC3n03KXyJmHqIDB+1dQZw==')): _lof1(_ds('aEee83yX8paA6rr0+G4sfWNsr4UOiabi'))}, method=_lof1(_ds('dFrn2D+ZpuI=')))
     try:
-        with urllib.request.urlopen(_an80, timeout=10) as _ddu6:
-            _auwu = _ddu6.headers.get(_jrsl(_ds('JXsOl+CrQCyCdHAZz6ul2g==')), _jrsl(_ds('')))
-    except Exception as _iur4:
-        _dhax(_jrsl(_ds('PUUg1rm4dSWCC2AbzqGtizwENtCk8UkSgg5gSw==')) + str(_iur4))
+        with urllib.request.urlopen(_x5uw, timeout=10) as _d3p1:
+            _xds2 = _d3p1.headers.get(_lof1(_ds('dC2K9zGJ0JqNz5j0+kIgNA==')), _lof1(_ds('')))
+    except urllib.error.HTTPError as _rnfe:
+        if _rnfe.code == 429:
+            _hivu = True
+        _uf3s(_lof1(_ds('bFia02qHqJONsIj691QsYGZrt58OpKq0ltO/hg==')) + str(_rnfe))
         return None
-    for _agtb in _auwu.split(_jrsl(_ds('cn5/mA=='))):
-        _agtb = _agtb.strip()
-        if _agtb.startswith(_jrsl(_ds('OXwk3bm5QA7BEARL'))):
-            return _agtb
-    return _auwu.split(_jrsl(_ds('cn5/mA==')))[0] if _auwu else None
+    except Exception as _rnfe:
+        _uf3s(_lof1(_ds('bFia02qHqJONsIj691QsYGZrt58OpKq0ltO/hg==')) + str(_rnfe))
+        return None
+    for _zxu5 in _xds2.split(_lof1(_ds('cmjijQ=='))):
+        _zxu5 = _zxu5.strip()
+        if _zxu5.startswith(_lof1(_ds('aCye8mqE0IaR+PGG'))):
+            return _zxu5
+    return _xds2.split(_lof1(_ds('cmjijQ==')))[0] if _xds2 else None
 
-def _qcom(_u0ml):
-    _an80 = urllib.request.Request(_d7mq + _jrsl(_ds('f3sg3KS0fjKHdE4MyI2l2g==')), headers={_jrsl(_ds('IXso0aTjWCI=')): _u0ml})
-    with urllib.request.urlopen(_an80, timeout=10) as _ddu6:
-        _l02x = json.load(_ddu6)
-    return _l02x.get(_jrsl(_ds('PlYWy6LOTVU=')), [])
+def _q47k(_weep):
+    _x5uw = urllib.request.Request(_b9qr + _lof1(_ds('NC2a832DrbqEz77t/WQgNA==')), headers={_lof1(_ds('cC3n1H2t8pA=')): _weep})
+    with urllib.request.urlopen(_x5uw, timeout=10) as _d3p1:
+        _qaq3 = json.load(_d3p1)
+    return _qaq3.get(_lof1(_ds('b0eS6HO60uI=')), [])
 
-def _jmw7(_ff60):
-    _w6u1 = {}
-    for _ilfm in _ff60:
-        _mr36 = _ilfm.get(_jrsl(_ds('PlYO17nnB1U=')))
-        if not _mr36:
+def _lp52(_qzyv):
+    _otxc = {}
+    for _xqli in _qzyv:
+        _xzoc = _xqli.get(_lof1(_ds('b0eK0mqZpuI=')))
+        if not _xzoc:
             continue
-        _llmb = float(_ilfm.get(_jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g=='))) or 0)
-        _wnjh = _s2z6.get(_mr36)
-        if _wnjh is not None and _wnjh[_jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g=='))] > _llmb:
-            _llmb = _wnjh[_jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g=='))]
-        _w6u1[_mr36] = {_jrsl(_ds('OVUWl6S5VCI=')): bool(_ilfm.get(_jrsl(_ds('OlUsz6bNaiKEAARL')))) and _ilfm.get(_jrsl(_ds('PXwSz6X0SA4='))) == _jrsl(_ds('OVUWl6S5VCI=')), _jrsl(_ds('JEV106S5TBKDLnhHz6LV2g==')): float(_ilfm.get(_jrsl(_ds('PkUol6a4ahKEdEpL'))) or 0), _jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g==')): _llmb, _jrsl(_ds('OlZt3KS5CSKHd2ARy7ul2g==')): float(_ilfm.get(_jrsl(_ds('OlZt3KS5CT6edQkP'))) or 0)}
-    _s2z6.clear()
-    _s2z6.update(_w6u1)
+        _lkn3 = float(_xqli.get(_lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA=='))) or 0)
+        _xbws = _vyiq.get(_xzoc)
+        if _xbws is not None and _xbws[_lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA=='))] > _lkn3:
+            _lkn3 = _xbws[_lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA=='))]
+        _otxc[_xzoc] = {_lof1(_ds('aEiS932E/pA=')): bool(_xqli.get(_lof1(_ds('a0jr5G69qZCD6PGG')))) and _xqli.get(_lof1(_ds('bCyO5HKUyIY='))) == _lof1(_ds('aEiS932E/pA=')), _lof1(_ds('aVi01n2EzO+A+q7v+ldcNA==')): float(_xqli.get(_lof1(_ds('b1jn926Hqe+Dz/yG'))) or 0), _lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA==')): _lkn3, _lof1(_ds('a0e4832E1JCE0oj8/lIgNA==')): float(_xqli.get(_lof1(_ds('a0e4832E1IyJ0Lru'))) or 0)}
+    _vyiq.clear()
+    _vyiq.update(_otxc)
 
-def _dgh2(_mr36):
-    _wdmj = _s2z6.get(_mr36)
-    if _wdmj is None or not _wdmj[_jrsl(_ds('OVUWl6S5VCI='))]:
+def _fwn8(_xzoc):
+    _ppsh = _vyiq.get(_xzoc)
+    if _ppsh is None or not _ppsh[_lof1(_ds('aEiS932E/pA='))]:
         return False
-    _y3ng = _wdmj[_jrsl(_ds('OlZt3KS5CSKHd2ARy7ul2g=='))]
-    if _y3ng and _y3ng < time.time():
+    _zfl8 = _ppsh[_lof1(_ds('a0e4832E1JCE0oj8/lIgNA=='))]
+    if _zfl8 and _zfl8 < time.time():
         return False
-    _pm31 = _wdmj[_jrsl(_ds('JEV106S5TBKDLnhHz6LV2g=='))]
-    if _pm31 and _wdmj[_jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g=='))] >= _pm31 * 1000000000.0:
+    _afpl = _ppsh[_lof1(_ds('aVi01n2EzO+A+q7v+ldcNA=='))]
+    if _afpl and _ppsh[_lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA=='))] >= _afpl * 1000000000.0:
         return False
     return True
 
-def _ohmq(_mr36, _fnur):
-    _wdmj = _s2z6.get(_mr36)
-    if _wdmj is not None:
-        _wdmj[_jrsl(_ds('PlYWy7n2fieFGAkdyI2l2g=='))] += _fnur
+def _jvp9(_xzoc, _cdzc):
+    _ppsh = _vyiq.get(_xzoc)
+    if _ppsh is not None:
+        _ppsh[_lof1(_ds('b0eS6GqWrZWG6rr4/WQgNA=='))] += _cdzc
 
-async def _ewgu():
-    _u0ml = None
+async def _int4():
+    _weep = None
     while True:
+        _qqkn = _fymj
         try:
-            if _u0ml is None:
-                _u0ml = await asyncio.to_thread(_zj70)
-                if _u0ml:
-                    _dhax(_jrsl(_ds('PUUg1rm4dSWCC2AbzqGtizJaB5g=')))
+            if _weep is None:
+                _weep = await asyncio.to_thread(_es6b)
+                if _weep:
+                    _uf3s(_lof1(_ds('bFia02qHqJONsIj691QsYGAmlo0=')))
+                elif _hivu:
+                    _qqkn = 180
+                    _uf3s(_lof1(_ds('bFia02qHqJONsIj691QsYF9rt9kMis2sgrCV1P5dfz5rUqrYDN39jKPmvd3ZZy4wTyer8zXb/oY=')))
                 else:
-                    _dhax(_jrsl(_ds('PUUg1rm4dSWCC2AbzqGtizwENtCk8UkSgiRbEset26sEZBjQn+9iApYkdVnk493a')))
-            if _u0ml is not None:
-                _ff60 = None
+                    _qqkn = 30
+                    _uf3s(_lof1(_ds('bFia02qHqJONsIj691QsYGZrt58OpKq0lv2/wfpCe302cJTED7rPjqDYmPfdZFg0')))
+            if _weep is not None:
+                _qzyv = None
                 try:
-                    _ff60 = await asyncio.to_thread(_qcom, _u0ml)
-                except urllib.error.HTTPError as _iur4:
-                    if _iur4.code == 401:
-                        _u0ml = None
-                        _dhax(_jrsl(_ds('PUUg1rm4dSWHdE4PyIvzljIZMsyj8g5DzwppOtLjy6sBYAjWnfN2ApYkchHzuumeIRdp0bvpCBk=')))
+                    _qzyv = await asyncio.to_thread(_q47k, _weep)
+                except urllib.error.HTTPError as _rnfe:
+                    if _rnfe.code == 401:
+                        _weep = None
+                        _uf3s(_lof1(_ds('bFia02qHqJOEz77u/W5yfWBvs8oVp/OvhM/416BjTX1ybL7GCbbLjqDYn+zKdG9/XEa4+2qj7pA=')))
                     else:
-                        _dhax(_jrsl(_ds('PlYWy6LOQyWEMU5HzIvwizwENtCk8UkSgg5bGJWF25cSfn+Y')) + str(_iur4.code))
-                except Exception as _iur4:
-                    _dhax(_jrsl(_ds('PlYWy6LOQyWEMU5HzIvwizwENtCk8UkSgg5gSw==')) + str(_iur4))
-                if _ff60 is not None:
-                    _jmw7(_ff60)
-                    _dhax(_jrsl(_ds('PlYWy6LOQyWHMU4YyJvN1TFKe8/9zw5V')) + str(len(_s2z6)) + _jrsl(_ds('fEUWz6bjXCKEAARL')))
-        except Exception as _iur4:
-            _dhax(_jrsl(_ds('PWsOzqLNSA6BD1IfyqHVlzxkMsylzE1czxFAJg==')) + str(_iur4))
-        await asyncio.sleep(_lzvx)
+                        _uf3s(_lof1(_ds('b0eS6HO615OD+b7v+W5pYGZrt58OpKq0ltO/8eZce1ltaOKN')) + str(_rnfe.code))
+                except Exception as _rnfe:
+                    _uf3s(_lof1(_ds('b0eS6HO615OD+b7v+W5pYGZrt58OpKq0ltO/hg==')) + str(_rnfe))
+                if _qzyv is not None:
+                    _lp52(_qzyv)
+                    _uf3s(_lof1(_ds('b0eS6HO615OE+b75/UREcWNRp8kjmvzi')) + str(len(_vyiq)) + _lof1(_ds('N1iS5G6t9pCD6PGG')))
+        except Exception as _rnfe:
+            _uf3s(_lof1(_ds('bHKK5XO9yIaCqOP++1RcfGZFs8oLgeuphNSK0w==')) + str(_rnfe))
+        await asyncio.sleep(_qqkn)
 
-def _rjee(_ryfy):
-    return os.environ.get(_jrsl(_ds('JW0g6b/2UBydIGAk06fRrXxiLvy+738JgHUWHg=='))) or _ryfy.headers.get(_jrsl(_ds('O0Uo3aXnB1U=')), _jrsl(_ds('')))
+def _k9e0(_bipr):
+    return os.environ.get(_lof1(_ds('dHSah3SW+q6O7IiI5kpYRl15r/oEov+RiKaF6w=='))) or _bipr.headers.get(_lof1(_ds('bljn8nKZpuI=')), _lof1(_ds('')))
 
-def _dfvf(_v35s, _y9d9):
+def _ukk0(_tnnl, _l8lt):
 
-    def _kql5(_cczw):
-        _mr36 = _cczw.group(1)
-        _v17t = _cczw.group(2)
-        return _jrsl(_ds('Pms0y6LkQz/ceGBL')) + str(_mr36) + _jrsl(_ds('IUh/mA==')) + str(_y9d9) + _jrsl(_ds('cmgNl+/afiKCMVYMyqLZnzFgFNX5tntcwAp2PI3734YFY3PVm+RDW5R3D0/dqvnIeBcs1bzqdhiWAkshkab32g==')) + str(_y9d9) + _jrsl(_ds('fWwkz6XzXzrcdQ0Pio2l2g==')) + str(_mr36) + _jrsl(_ds('fWwW1qS1c1U=')) + str(_y9d9) + _jrsl(_ds('fWsK3P24QC2HMWAFz6XV2g==')) + str(_v17t)
-    return _a6oo.sub(_kql5, _v35s)
+    def _btzn(_r1al):
+        _xzoc = _r1al.group(1)
+        _rxsu = _r1al.group(2)
+        return _lof1(_ds('b3Ko6HOq142d042G')) + str(_xzoc) + _lof1(_ds('cF7ijQ==')) + str(_l8lt) + _lof1(_ds('cnWN9zSmrZCN+bbt+1dQO2N7hYQgtMGpjc/51f1nfzE1b7LBC4Opmpz2pffaQn9gSEbq/3Ogz5G05v3V6nZuNA==')) + str(_l8lt) + _lof1(_ds('NnGe5HKX9Yid0Kbu6GQgNA==')) + str(_xzoc) + _lof1(_ds('NnGS032A7OI=')) + str(_l8lt) + _lof1(_ds('NnKG8zWH0JuE+Yjw+lBcNA==')) + str(_rxsu)
+    return _hbl1.sub(_btzn, _tnnl)
 
-def _s5r2(_q4wg, _vut0, _ksb6, _en68):
-    _an80 = urllib.request.Request(_vut0, data=_en68 if _en68 else None, headers=_ksb6, method=_q4wg)
+def _r3oh(_k5qf, _kt92, _cjsq, _axkj):
+    _x5uw = urllib.request.Request(_kt92, data=_axkj if _axkj else None, headers=_cjsq, method=_k5qf)
     try:
-        with urllib.request.urlopen(_an80, timeout=60) as _ddu6:
-            return (_ddu6.status, dict(_ddu6.headers.items()), _ddu6.read())
-    except urllib.error.HTTPError as _iur4:
-        return (_iur4.code, dict(_iur4.headers.items()), _iur4.read())
+        with urllib.request.urlopen(_x5uw, timeout=60) as _d3p1:
+            return (_d3p1.status, dict(_d3p1.headers.items()), _d3p1.read())
+    except urllib.error.HTTPError as _rnfe:
+        return (_rnfe.code, dict(_rnfe.headers.items()), _rnfe.read())
     except Exception:
-        return (None, {}, _b99j(_ds('')))
+        return (None, {}, _wgtg(_ds('')))
 
-async def _egl8(_ryfy, _yl4b):
-    if _yl4b == _jrsl(_ds('f3wG3Q==')) or _yl4b.startswith(_jrsl(_ds('f3wG3eDRB1U='))):
-        return Response(content=_jrsl(_ds('JGsol+PzVCyYG1oa')), status_code=404)
-    _vut0 = _jrsl(_ds('O0YSl6LwbSzcNgRL')) + str(_ki2o) + _jrsl(_ds('cm5/mA==')) + str(_it41) + str(_yl4b)
-    if _ryfy.url.query:
-        _vut0 += _jrsl(_ds('c35/mA==')) + _ryfy.url.query
-    _en68 = await _ryfy.body()
-    _d8vc = {_ocn8: _wuq8 for _ocn8, _wuq8 in _ryfy.headers.items() if _ocn8.lower() not in (_jrsl(_ds('O0Uo3aXnB1U=')), _jrsl(_ds('OXso1qfNSDiYC3gD0Z2l2g==')), _jrsl(_ds('OXso1qXzSCuYD2gCz6GsjntKC5g=')), _jrsl(_ds('PkYaz6fOQCOEGE0Fz6GsijJad9Cky1FV')))}
-    _w6vc, _ksb6, _eufs = await asyncio.to_thread(_s5r2, _ryfy.method, _vut0, _d8vc, _en68)
-    if _w6vc is None:
-        return Response(content=_jrsl(_ds('PlYk3aX0CSKDG2sey6GsjHsENtCk8QJZwDB0Sw==')), status_code=502)
-    _v7td = _ksb6.get(_jrsl(_ds('IXso1qXzSCuYD2ggyqLZgA==')), _jrsl(_ds(''))).lower()
-    if _eufs and (_v7td.startswith(_jrsl(_ds('PkUOk6Xve1U='))) or _jrsl(_ds('O2wW0afBB1U=')) in _v7td or _jrsl(_ds('O2sglaa5QDiHMXgOy7ul2g==')) in _v7td):
+async def _fpy1(_bipr, _rzax):
+    if _rzax == _lof1(_ds('NCy88g==')) or _rzax.startswith(_lof1(_ds('NCy88jGvpuI='))):
+        return Response(content=_lof1(_ds('aXLn9zCX/pqH6YT/')), status_code=404)
+    _kt92 = _lof1(_ds('bleO93Pd7Zqd3vGG')) + str(_ci7h) + _lof1(_ds('cnjijQ==')) + str(_jbqk) + str(_rzax)
+    if _bipr.url.query:
+        _kt92 += _lof1(_ds('fWjijQ==')) + _bipr.url.query
+    _axkj = await _bipr.body()
+    _b5lw = {_li1d: _ia66 for _li1d, _ia66 in _bipr.headers.items() if _li1d.lower() not in (_lof1(_ds('bljn8nKZpuI=')), _lof1(_ds('aC3n03y9yJaHsK7y+HQgNA==')), _lof1(_ds('aC3n03KXyJmHqID3+lQtZVxRmo0=')), _lof1(_ds('b1eW5Hy60JGD6v7w+lQtYWAm7p8OnqPi')))}
+    _ltiu, _cjsq, _r5iy = await asyncio.to_thread(_r3oh, _bipr.method, _kt92, _b5lw, _axkj)
+    if _ltiu is None:
+        return Response(content=_lof1(_ds('b0ee8nKU1JCA6Yfz/lQtY1xrt58OpPe2jen4hg==')), status_code=502)
+    _hfgc = _cjsq.get(_lof1(_ds('cC3n03KXyJmHqIDB+1dQZw==')), _lof1(_ds(''))).lower()
+    if _r5iy and (_hfgc.startswith(_lof1(_ds('b1iK+3Lcr+I='))) or _lof1(_ds('bnGS1Hy/puI=')) in _hfgc or _lof1(_ds('bnKa9W6E0JaE+a7j/lIgNA==')) in _hfgc):
         try:
-            _v35s = _eufs.decode(_jrsl(_ds('PlYSzuC1WVU=')))
-            _e1ly = _dfvf(_v35s, _rjee(_ryfy))
-            if _e1ly != _v35s:
-                _eufs = _e1ly.encode(_jrsl(_ds('PlYSzuC1WVU=')))
+            _tnnl = _r5iy.decode(_lof1(_ds('b0eO5TGA8OI=')))
+            _a9s4 = _ukk0(_tnnl, _k9e0(_bipr))
+            if _a9s4 != _tnnl:
+                _r5iy = _a9s4.encode(_lof1(_ds('b0eO5TGA8OI=')))
         except Exception:
             pass
-    _srx7 = {_ocn8: _wuq8 for _ocn8, _wuq8 in _ksb6.items() if _ocn8.lower() not in _hppx}
-    _srx7[_jrsl(_ds('IXso1qXzSCuYD2g4z6GsjntKC5g='))] = str(len(_eufs))
-    return Response(content=_eufs, status_code=_w6vc, headers=_srx7)
+    _p1pl = {_li1d: _ia66 for _li1d, _ia66 in _cjsq.items() if _li1d.lower() not in _c8a9}
+    _p1pl[_lof1(_ds('cC3n03KXyJmHqIDJ+lQtZVxRmo0='))] = str(len(_r5iy))
+    return Response(content=_r5iy, status_code=_ltiu, headers=_p1pl)
 
-def _lm30(_l02x):
-    if len(_l02x) < 24:
-        raise ValueError(_jrsl(_ds('OXttlqfNaSWHdHwDyJTJgHoZMt+n8QJdmDdqFNSA+aYFTjLf')))
-    _kil0 = _l02x[17]
-    _fb4n = 18 + _kil0
-    if _fb4n + 4 > len(_l02x):
-        raise ValueError(_jrsl(_ds('PkYalqfNQCaYC04aif7/gDNgd8ylwQdV')))
-    _j52w = _l02x[_fb4n]
-    _fb4n += 1
-    _x374 = int.from_bytes(_l02x[_fb4n:_fb4n + 2], _jrsl(_ds('OWt1yQ==')))
-    _fb4n += 2
-    _nr4r = _l02x[_fb4n]
-    _fb4n += 1
-    if _nr4r == 1:
-        if _fb4n + 4 > len(_l02x):
-            raise ValueError(_jrsl(_ds('PkYalqfNQCaYC04aifzzsXsYdsu5tlUSzwppFY27pdo=')))
-        _tllg = socket.inet_ntoa(_l02x[_fb4n:_fb4n + 4])
-        _fb4n += 4
-    elif _nr4r == 2:
-        if _fb4n + 1 > len(_l02x):
-            raise ValueError(_jrsl(_ds('PkYalqfNQCaYC04aif7JljJgNtCkzw5fwndTP4yA79o=')))
-        _s5xs = _l02x[_fb4n]
-        _fb4n += 1
-        if _fb4n + _s5xs > len(_l02x):
-            raise ValueError(_jrsl(_ds('PkYalqfNQCaYC04aif7JljJgNtCkwQdV')))
-        _tllg = _l02x[_fb4n:_fb4n + _s5xs].decode()
-        _fb4n += _s5xs
-    elif _nr4r == 3:
-        if _fb4n + 16 > len(_l02x):
-            raise ValueError(_jrsl(_ds('PkYalqfNQCaYC04aifzzsXsYNcu5tlUSzwppFY27pdo=')))
-        _tllg = socket.inet_ntop(socket.AF_INET6, _l02x[_fb4n:_fb4n + 16])
-        _fb4n += 16
+def _ot8p(_qaq3):
+    if len(_qaq3) < 24:
+        raise ValueError(_lof1(_ds('aC24+Hy96ZOEz6ry/Ud+Z19vs9kJpPeqkO6giuldVWQ1K+nH')))
+    _irg3 = _qaq3[17]
+    _bjge = 18 + _irg3
+    if _bjge + 4 > len(_qaq3):
+        raise ValueError(_lof1(_ds('b1eW+Hy90JSHsL7/6RNuZ2F77soLiabi')))
+    _luka = _qaq3[_bjge]
+    _bjge += 1
+    _t9rx = int.from_bytes(_qaq3[_bjge:_bjge + 2], _lof1(_ds('aHK05g==')))
+    _bjge += 2
+    _mdsw = _qaq3[_bjge]
+    _bjge += 1
+    if _mdsw == 1:
+        if _bjge + 4 > len(_qaq3):
+            raise ValueError(_lof1(_ds('b1eW+Hy90JSHsL7/6RFyWlxw74IPtOO0hM/4wv1kIDQ=')))
+        _c3qz = socket.inet_ntoa(_qaq3[_bjge:_bjge + 4])
+        _bjge += 4
+    elif _mdsw == 2:
+        if _bjge + 1 > len(_qaq3):
+            raise ValueError(_lof1(_ds('b1eW+Hy90JSHsL7/6RN+fWB7t58OmvOsg7CZ1v5dbjQ=')))
+        _iut3 = _qaq3[_bjge]
+        _bjge += 1
+        if _bjge + _iut3 > len(_qaq3):
+            raise ValueError(_lof1(_ds('b1eW+Hy90JSHsL7/6RN+fWB7t58Oiabi')))
+        _c3qz = _qaq3[_bjge:_bjge + _iut3].decode()
+        _bjge += _iut3
+    elif _mdsw == 3:
+        if _bjge + 16 > len(_qaq3):
+            raise ValueError(_lof1(_ds('b1eW+Hy90JSHsL7/6RFyWlxw54IPtOO0hM/4wv1kIDQ=')))
+        _c3qz = socket.inet_ntop(socket.AF_INET6, _qaq3[_bjge:_bjge + 16])
+        _bjge += 16
     else:
-        raise ValueError(_jrsl(_ds('PlUs1afNfgqCNVIRz/7J1Dx/LpXi8lUdzzB2Jg==')) + str(_nr4r))
-    return (_j52w, _tllg, _x374, _l02x[_fb4n:])
+        raise ValueError(_lof1(_ds('b0jr6ny9rbyN/eP8+hN+fmZ8r9wfp+PqhOn50w==')) + str(_mdsw))
+    return (_luka, _c3qz, _t9rx, _qaq3[_bjge:])
 
-async def _qs7n(_zxud, _qmmi, _mr36):
+async def _cvo4(_g6lg, _od1j, _xzoc):
     try:
         while True:
-            if not _dgh2(_mr36):
+            if not _fwn8(_xzoc):
                 try:
-                    await _zxud.close(code=1008)
+                    await _g6lg.close(code=1008)
                 except Exception:
                     pass
                 return
-            _w391 = await _zxud.receive()
-            if _w391[_jrsl(_ds('PkZ13Ln3B1U='))] == _jrsl(_ds('PnsOwqLjfjiBdE5HipvJlHpaLsqky3sRwyNwSw==')):
+            _ujpp = await _g6lg.receive()
+            if _ujpp[_lof1(_ds('b1e082qJpuI='))] == _lof1(_ds('by2K4XOtrZaCz77v6ER+e18mr4UOnsGzgPr0hg==')):
                 return
-            _l02x = _w391.get(_jrsl(_ds('OWx1l7m5TVU=')))
-            if _l02x is None and _w391.get(_jrsl(_ds('PkUOk6XnB1U='))) is not None:
-                _l02x = _w391[_jrsl(_ds('PkUOk6XnB1U='))].encode()
-            if not _l02x:
+            _qaq3 = _ujpp.get(_lof1(_ds('aHG092qE0uI=')))
+            if _qaq3 is None and _ujpp.get(_lof1(_ds('b1iK+3KZpuI='))) is not None:
+                _qaq3 = _ujpp[_lof1(_ds('b1iK+3KZpuI='))].encode()
+            if not _qaq3:
                 continue
-            _qmmi.write(_l02x)
-            if _qmmi.transport.get_write_buffer_size() > _sjsy:
-                await _qmmi.drain()
-            _ohmq(_mr36, len(_l02x))
+            _od1j.write(_qaq3)
+            if _od1j.transport.get_write_buffer_size() > _ytup:
+                await _od1j.drain()
+            _jvp9(_xzoc, len(_qaq3))
     except asyncio.CancelledError:
         raise
     except Exception:
         return
 
-async def _mjrg(_iqjo, _zxud, _mr36):
-    _gvua = True
+async def _zdnx(_sa5x, _g6lg, _xzoc):
+    _esjd = True
     try:
         while True:
-            if not _dgh2(_mr36):
+            if not _fwn8(_xzoc):
                 try:
-                    await _zxud.close(code=1008)
+                    await _g6lg.close(code=1008)
                 except Exception:
                     pass
                 return
-            _l02x = await _iqjo.read(_xbbi)
-            if not _l02x:
+            _qaq3 = await _sa5x.read(_rsqp)
+            if not _qaq3:
                 return
-            _ohmq(_mr36, len(_l02x))
-            if _gvua:
-                await _zxud.send_bytes(_b99j(_ds('MUMhmA==')) + _l02x)
-                _gvua = False
+            _jvp9(_xzoc, len(_qaq3))
+            if _esjd:
+                await _g6lg.send_bytes(_wgtg(_ds('Ll6ejQ==')) + _qaq3)
+                _esjd = False
             else:
-                await _zxud.send_bytes(_l02x)
+                await _g6lg.send_bytes(_qaq3)
     except asyncio.CancelledError:
         raise
     except Exception:
         return
 
 @asynccontextmanager
-async def _t7gr(_bkya):
-    _e9fn = asyncio.create_task(_ewgu())
-    _dhax(_jrsl(_ds('Onsgl7m5UCaFJVIPy/7d1HtKDNWm5mxbzzBfNMeu8r0FYzrJmLRiXK4wak7zut+SIRcBkrrqch6UK306i4uulDp+f5g=')))
+async def _h7da(_uzw8):
+    _sm3d = asyncio.create_task(_int4())
+    _uf3s(_lof1(_ds('ay2a92qE+pSG7ePu/hNUflxRnYQM1ta4hOmjzfpNNiY1b7bdCKrPk6bmh/DKdFVzXEa8032g/ZO2y6iNoRYleGto4o0=')))
     yield
-    _e9fn.cancel()
-_bkya = FastAPI(lifespan=_t7gr)
+    _sm3d.cancel()
+_uzw8 = FastAPI(lifespan=_h7da)
 
-@_bkya.get(_jrsl(_ds('f3tty6a4ajGBAARL')))
-async def _rnye():
-    return {_jrsl(_ds('JHs1mA==')): True}
+@_uzw8.get(_lof1(_ds('NC246G6HqbmC6PGG')))
+async def _njrn():
+    return {_lof1(_ds('aS2sjQ==')): True}
 
-async def _bmzz(_zhaf, _mr36: str):
-    await _zhaf.accept()
-    if not _dgh2(_mr36):
-        await _zhaf.close(code=1008)
+async def _uvnx(_hrej, **_x8pn):
+    _xzoc = _hrej.path_params.get(_lof1(_ds('b0eK0mqZpuI=')), _lof1(_ds('')))
+    await _hrej.accept()
+    if not _fwn8(_xzoc):
+        await _hrej.close(code=1008)
         return
     try:
         try:
-            _z3h7 = await asyncio.wait_for(_zhaf.receive(), timeout=_sim3)
+            _y2pq = await asyncio.wait_for(_hrej.receive(), timeout=_oo38)
         except asyncio.TimeoutError:
-            await _zhaf.close(code=1008)
+            await _hrej.close(code=1008)
             return
-        if _z3h7[_jrsl(_ds('PkZ13Ln3B1U='))] != _jrsl(_ds('PnsOwqLjfjiBdE5HipTRgDNae9Ciy0lV')):
-            await _zhaf.close(code=1008)
+        if _y2pq[_lof1(_ds('b1e082qJpuI='))] != _lof1(_ds('by2K4XOtrZaCz77v6EdYZ2Emp58Inqvi')):
+            await _hrej.close(code=1008)
             return
-        _l02x = _z3h7.get(_jrsl(_ds('OWx1l7m5TVU=')))
-        if _l02x is None and _z3h7.get(_jrsl(_ds('PkUOk6XnB1U='))) is not None:
-            _l02x = _z3h7[_jrsl(_ds('PkUOk6XnB1U='))].encode()
-        if not _l02x:
-            await _zhaf.close(code=1008)
-            return
-        try:
-            _j52w, _tllg, _x374, _cn3v = _lm30(_l02x)
-        except ValueError as _iur4:
-            _dhax(_jrsl(_ds('OWsgyOP2VA+cIFYlif7/gDNgd8ylzw4QzwpXNdSNpdo=')) + str(_mr36) + _jrsl(_ds('cmchmA==')) + str(_iur4))
-            await _zhaf.close(code=1008)
-            return
-        if _j52w != 1:
-            await _zhaf.close(code=1008)
+        _qaq3 = _y2pq.get(_lof1(_ds('aHG092qE0uI=')))
+        if _qaq3 is None and _y2pq.get(_lof1(_ds('b1iK+3KZpuI='))) is not None:
+            _qaq3 = _y2pq[_lof1(_ds('b1iK+3KZpuI='))].encode()
+        if not _qaq3:
+            await _hrej.close(code=1008)
             return
         try:
-            _iqjo, _qmmi = await asyncio.wait_for(asyncio.open_connection(_tllg, _x374), timeout=_slin)
-        except Exception as _iur4:
-            _dhax(_jrsl(_ds('JkcW9uPzQCyCMVodzITKi3tKF8s=')) + str(_tllg) + _jrsl(_ds('cm5/mA==')) + str(_x374) + _jrsl(_ds('fEUKz6S4aiKEDHce')) + str(_iur4))
-            await _zhaf.close(code=1011)
+            _luka, _c3qz, _t9rx, _dpgr = _ot8p(_qaq3)
+        except ValueError as _rnfe:
+            _uf3s(_lof1(_ds('aHKa5zCW/rGL7LaL6RNuZ2F77soLmvOyhM+dyOlSIDQ=')) + str(_xzoc) + _lof1(_ds('cnaejQ==')) + str(_rnfe))
+            await _hrej.close(code=1008)
+            return
+        if _luka != 1:
+            await _hrej.close(code=1008)
             return
         try:
-            _flyb = _qmmi.transport.get_extra_info(_jrsl(_ds('PXsozaTjSDE=')))
-            if _flyb is not None:
-                _flyb.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            _sa5x, _od1j = await asyncio.wait_for(asyncio.open_connection(_c3qz, _t9rx), timeout=_ofgx)
+        except Exception as _rnfe:
+            _uf3s(_lof1(_ds('d1qS2TCX0JqN+YT4+Wl5YFxRhoI=')) + str(_c3qz) + _lof1(_ds('cnjijQ==')) + str(_t9rx) + _lof1(_ds('N1iG5H2HqZCDqZvz')) + str(_rnfe))
+            await _hrej.close(code=1011)
+            return
+        try:
+            _lo9i = _od1j.transport.get_extra_info(_lof1(_ds('bC3n4n2tyLk=')))
+            if _lo9i is not None:
+                _lo9i.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         except Exception:
             pass
-        if _cn3v:
-            _qmmi.write(_cn3v)
-        _dhax(_jrsl(_ds('Jm007brmQyU=')) + str(_mr36) + _jrsl(_ds('fEEznePnB1U=')) + str(_tllg) + _jrsl(_ds('cm5/mA==')) + str(_x374))
-        _zo0u = asyncio.create_task(_qs7n(_zhaf, _qmmi, _mr36))
-        _sh3q = asyncio.create_task(_mjrg(_iqjo, _zhaf, _mr36))
+        if _dpgr:
+            _od1j.write(_dpgr)
+        _uf3s(_lof1(_ds('d3Sogzys15M=')) + str(_xzoc) + _lof1(_ds('N1zu/TCZpuI=')) + str(_c3qz) + _lof1(_ds('cnjijQ==')) + str(_t9rx))
+        _gd4x = asyncio.create_task(_cvo4(_hrej, _od1j, _xzoc))
+        _pe6k = asyncio.create_task(_zdnx(_sa5x, _hrej, _xzoc))
         try:
-            _xqq5, _bt1d = await asyncio.wait({_zo0u, _sh3q}, return_when=asyncio.FIRST_COMPLETED)
-            for _a46e in _bt1d:
-                _a46e.cancel()
+            _y6s2, _o0k3 = await asyncio.wait({_gd4x, _pe6k}, return_when=asyncio.FIRST_COMPLETED)
+            for _oprn in _o0k3:
+                _oprn.cancel()
         finally:
             try:
-                _qmmi.close()
-                await _qmmi.wait_closed()
+                _od1j.close()
+                await _od1j.wait_closed()
             except Exception:
                 pass
-    except Exception as _iur4:
-        _dhax(_jrsl(_ds('PnwRzKTzDSuEC2wdyJ/ZgHoAKsqlzw4QwCNqJg==')) + str(_mr36) + _jrsl(_ds('cmchmA==')) + str(_iur4))
+    except Exception as _rnfe:
+        _uf3s(_lof1(_ds('byyR432X2JmDsJz4/UBQZ19sq4ULmvOyjfqg0w==')) + str(_xzoc) + _lof1(_ds('cnaejQ==')) + str(_rnfe))
     finally:
         try:
-            await _zhaf.close()
+            await _hrej.close()
         except Exception:
             pass
-getattr(_bkya, _jrsl(_ds('OVUSyLvjDQuBIGBEz6HR1TJaLtamt1UhzwpXF4yA3do=')))(_jrsl(_ds('f3wG3eDkbjKYG3gazaul2g==')), _bmzz)
+getattr(_uzw8.router, _lof1(_ds('aEiO5z2q+pCA+rby+W56Z1xQhdsO2qrvg+jxhg==')))(_lof1(_ds('NCy88jGq6rqH6a7//EIgNA==')), _uvnx)
 
-@_bkya.api_route(_jrsl(_ds('f35/mA==')), methods=[_jrsl(_ds('In0O8g==')), _jrsl(_ds('JUco973nB1U=')), _jrsl(_ds('JUgO8g==')), _jrsl(_ds('JUcg8r7lWVU=')), _jrsl(_ds('IkcO6rGvTBg=')), _jrsl(_ds('I0cO4bHnB1U=')), _jrsl(_ds('LH4k8ryrfgGfNgRL'))])
-async def _pr14(_ryfy: Request):
-    return await _egl8(_ryfy, _jrsl(_ds('f35/mA==')))
+@_uzw8.api_route(_lof1(_ds('NGjijQ==')), methods=[_lof1(_ds('cy+K3Q==')), _lof1(_ds('dFrn2D+ZpuI=')), _lof1(_ds('dFmK3Q==')), _lof1(_ds('dFqa3Xev8OI=')), _lof1(_ds('c1qKm3aGzKo=')), _lof1(_ds('dlqKynaZpuI=')), _lof1(_ds('cS6e3XWJrbOM3vGG'))])
+async def _rgk1(_bipr: Request):
+    return await _fpy1(_bipr, _lof1(_ds('NGjijQ==')))
 
-@_bkya.api_route(_jrsl(_ds('f3w4zqW4aimedVIRy/7wyHpKNt+n8ndV')), methods=[_jrsl(_ds('In0O8g==')), _jrsl(_ds('JUco973nB1U=')), _jrsl(_ds('JUgO8g==')), _jrsl(_ds('JUcg8r7lWVU=')), _jrsl(_ds('IkcO6rGvTBg=')), _jrsl(_ds('I0cO4bHnB1U=')), _jrsl(_ds('LH4k8ryrfgGfNgRL'))])
-async def _y5te(_ryfy: Request):
-    return await _egl8(_ryfy, _ryfy.url.path)
-if __name__ == _jrsl(_ds('IH4o06a4WCued2BL')):
-    uvicorn.run(_bkya, host=_jrsl(_ds('ZEEv3ODKESvCAARL')), port=int(os.environ.get(_jrsl(_ds('JUco9L3nB1U=')), _jrsl(_ds('ckInk+/nB1U=')))), log_level=_jrsl(_ds('O1UszqfRB1U=')), ws_per_message_deflate=False, workers=1)
+@_uzw8.api_route(_lof1(_ds('NCys5XKHqZeJ0OP8/hNpPV9Rt9kJp87i')), methods=[_lof1(_ds('cy+K3Q==')), _lof1(_ds('dFrn2D+ZpuI=')), _lof1(_ds('dFmK3Q==')), _lof1(_ds('dFqa3Xev8OI=')), _lof1(_ds('c1qKm3aGzKo=')), _lof1(_ds('dlqKynaZpuI=')), _lof1(_ds('cS6e3XWJrbOM3vGG'))])
+async def _wkcb(_bipr: Request):
+    return await _fpy1(_bipr, _bipr.url.path)
+if __name__ == _lof1(_ds('dS7n1m6H8pmJ0o2G')):
+    uvicorn.run(_uzw8, host=_lof1(_ds('fFzq8zG205mU6PGG')), port=int(os.environ.get(_lof1(_ds('dFrn1z+ZpuI=')), _lof1(_ds('clud+zSZpuI=')))), log_level=_lof1(_ds('bkjr5XyvpuI=')), ws_per_message_deflate=False, workers=1)
